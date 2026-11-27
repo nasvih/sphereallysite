@@ -1,5 +1,5 @@
-import spiral from '@/assets/spiral.png';
-import studentsLearning from '@/assets/students-learning.jpg';
+import spiral from '@/assets/spiral.webp';
+import studentsLearning from '@/assets/students-learning.webp';
 
 export function AboutSection() {
   return (
@@ -10,6 +10,10 @@ export function AboutSection() {
           <img
             src={studentsLearning}
             alt="Students learning together"
+            width={1024}
+            height={1024}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-primary/80 to-primary/40" />
@@ -77,6 +81,10 @@ export function AboutSection() {
               <img
                 src={spiral}
                 alt="From complexity to scholarly excellence"
+                width={384}
+                height={384}
+                loading="lazy"
+                decoding="async"
                 className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 object-contain animate-float-smooth"
               />
               <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 text-center">

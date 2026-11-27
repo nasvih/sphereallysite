@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import logo3d from '@/assets/logo3d.png';
+import logo3d from '@/assets/logo3d.webp';
 
 export function HeroSection() {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -50,7 +50,11 @@ export function HeroSection() {
             <div className="absolute inset-0 bg-accent/40 rounded-full blur-3xl scale-150 animate-pulse-slow" />
             <img
               src={logo3d}
-              alt="SphereAlly 3D Logo"
+              alt="SphereAlly logo"
+              width={224}
+              height={224}
+              {...{ fetchpriority: "high" }}
+              decoding="async"
               className="relative w-32 h-32 md:w-44 md:h-44 lg:w-56 lg:h-56 mx-auto animate-float-smooth drop-shadow-[0_0_60px_rgba(223,203,168,0.4)] group-hover:scale-105 transition-transform duration-700"
             />
           </div>

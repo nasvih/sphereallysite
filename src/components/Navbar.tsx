@@ -1,14 +1,15 @@
 import { useState, useEffect } from 'react';
-import logo from '@/assets/logo.png';
+import logo from '@/assets/logo.webp';
 import { Menu, X } from 'lucide-react';
 
 const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Courses', href: '#courses' },
-  { label: 'Testimonials', href: '#testimonials' },
-  { label: 'Careers', href: '#careers' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '/#home' },
+  { label: 'About', href: '/#about' },
+  { label: 'Courses', href: '/#courses' },
+  { label: 'Testimonials', href: '/#testimonials' },
+  { label: 'Careers', href: '/#careers' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 export function Navbar() {
@@ -30,11 +31,13 @@ export function Navbar() {
       }`}
     >
       <div className="container-wide flex items-center justify-between h-20 md:h-24">
-        <a href="#home" className="flex items-center gap-3 group">
+        <a href="/" className="flex items-center gap-3 group" aria-label="SphereAlly home">
           <div className="relative">
             <img 
               src={logo} 
-              alt="SphereAlly" 
+              alt="" 
+              width={40}
+              height={40}
               className={`h-10 w-auto transition-all duration-500 ${scrolled ? '' : 'brightness-0 invert'}`}
             />
           </div>
@@ -44,7 +47,7 @@ export function Navbar() {
         </a>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-10">
+        <div className="hidden lg:flex items-center gap-6 xl:gap-10">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -78,7 +81,9 @@ export function Navbar() {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className={`md:hidden p-2 transition-colors duration-500 ${scrolled ? 'text-primary' : 'text-primary-foreground'}`}
+          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={mobileOpen}
+          className={`lg:hidden p-2 transition-colors duration-500 ${scrolled ? 'text-primary' : 'text-primary-foreground'}`}
         >
           {mobileOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -86,8 +91,8 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       <div 
-        className={`md:hidden absolute top-20 md:top-24 left-0 right-0 bg-background/98 backdrop-blur-2xl border-b border-border overflow-hidden transition-all duration-500 ${
-          mobileOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
+        className={`lg:hidden absolute top-20 md:top-24 left-0 right-0 bg-background/98 backdrop-blur-2xl border-b border-border overflow-hidden transition-all duration-500 ${
+          mobileOpen ? 'max-h-[600px] opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
         <div className="container-wide py-8 flex flex-col gap-2">

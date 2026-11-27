@@ -1,17 +1,16 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
-import logo from '@/assets/logo.png';
+import logo from '@/assets/logo.webp';
+import { Seo } from '@/components/Seo';
 
 const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
-
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-background px-6">
-      <img src={logo} alt="SphereAlly" className="w-20 h-20 mb-8 opacity-50" />
+      <Seo
+        title="Page not found | SphereAlly"
+        description="The page you are looking for does not exist."
+        path="/404"
+        noindex
+      />
+      <img src={logo} alt="SphereAlly" width={80} height={80} className="w-20 h-20 mb-8 opacity-50" />
       <h1 className="text-8xl font-bold text-primary mb-4">404</h1>
       <p className="text-xl text-muted-foreground mb-8">Page not found</p>
       <a 

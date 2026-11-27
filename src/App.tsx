@@ -1,27 +1,20 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Suspense } from "react";
+import { Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
+import { BlogPage, BlogPostPage, LandingPage } from "./routes";
 
-const queryClient = new QueryClient();
-
+// Router is supplied by the caller: BrowserRouter in main.tsx, StaticRouter in entry-server.tsx (prerender).
+// Landing pages live at top-level slugs (/online-maths-tuition); LandingPage renders NotFound for unknown slugs.
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+  <Suspense fallback={null}>
+    <Routes>
+      <Route path="/" element={<Index />} />
+      <Route path="/blog" element={<BlogPage />} />
+      <Route path="/blog/:slug" element={<BlogPostPage />} />
+      <Route path="/:slug" element={<LandingPage />} />
+      <Route path="*" element={<LandingPage />} />
+    </Routes>
+  </Suspense>
 );
 
 export default App;
